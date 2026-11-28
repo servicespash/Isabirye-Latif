@@ -1,39 +1,15 @@
-import React, { useEffect } from 'react';
-import { AdInsertionEngine, AdInsertionConfig } from '../services/AdInsertionEngine';
+import React from 'react';
 
-interface DynamicAdInjectorProps extends Omit<AdInsertionConfig, 'containerSelector'> {
-  containerId: string;
-  className?: string;
-}
+/**
+ * DynamicAdInjector (Deprecated in favor of Google Auto Ads)
+ * Returns null to allow Google Auto Ads to autonomously handle ad placements without manual DOM mutation.
+ */
+export const DynamicAdInjector: React.FC<{
+  containerId?: string;
+  targetTag?: string;
+  frequency?: number;
+  label?: string;
+  [key: string]: unknown;
+}> = () => null;
 
-export const DynamicAdInjector: React.FC<DynamicAdInjectorProps> = ({
-  containerId,
-  client,
-  slot,
-  format,
-  layoutKey,
-  frequency = 3,
-  targetTag = 'p',
-  label = '//_MODULAR_DOM_AD_INJECTION',
-  className = ''
-}) => {
-  useEffect(() => {
-    // Run scan and injection after render and DOM mount
-    const timer = setTimeout(() => {
-      AdInsertionEngine.scanAndInject({
-        containerSelector: `#${containerId}`,
-        client,
-        slot,
-        format,
-        layoutKey,
-        frequency,
-        targetTag,
-        label
-      });
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [containerId, client, slot, format, layoutKey, frequency, targetTag, label]);
-
-  return <div className={`dynamic-ad-anchor relative ${className}`} data-container-target={containerId} />;
-};
+export default DynamicAdInjector;

@@ -7,7 +7,6 @@ import { Monitor, Smartphone, Tablet, ExternalLink, ChevronLeft, Copy, ShieldChe
 import { QRCodeSVG } from 'qrcode.react';
 import templatesData from '../data/templates.json';
 import { useAppContext } from '../hooks/useAppContext';
-import { AdSenseBanner } from '../components/AdSenseBanner';
 import { AetherAcademyTemplate } from '../components/templates/AetherAcademyTemplate';
 import { ApexVentureTemplate } from '../components/templates/ApexVentureTemplate';
 import { ILNatureTemplate } from '../components/templates/ILNatureTemplate';
@@ -287,11 +286,6 @@ export const TemplateBrowser: React.FC = () => {
             </div>
           )}
         </main>
-      </div>
-
-      {/* AdSense Monetization Slot */}
-      <div className="my-6">
-        <AdSenseBanner label="//_MULTIPLEX_TEMPLATE_RECOMMENDATION" />
       </div>
 
       {/* Comprehensive Intel & Architecture Section */}

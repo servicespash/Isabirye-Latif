@@ -1,6 +1,5 @@
 import { CymaticLayout } from '../components/CymaticLayout';
 import { JSONLD } from '../components/JSONLD';
-import { DynamicAdInjector } from '../components/DynamicAdInjector';
 
 export const Learning = () => {
   const courseSchema = {
@@ -45,14 +44,6 @@ export const Learning = () => {
           </div>
         </section>
       </div>
-
-      {/* Modular DOM-scanning Ad Insertion Engine */}
-      <DynamicAdInjector 
-        containerId="learning-content-container" 
-        targetTag="p" 
-        frequency={1} 
-        label="//_MODULAR_LEARNING_MONETIZATION" 
-      />
     </CymaticLayout>
   );
 };

@@ -44,7 +44,7 @@ app.use('*', async (c, next) => {
 // Robots.txt route
 app.get('/robots.txt', (c) => {
   const url = new URL(c.req.url);
-  const baseUrl = url.origin;
+  const baseUrl = url.origin.includes('cymatichub.xyz') ? 'https://cymatichub.xyz' : url.origin;
   const robotsTxt = `User-agent: Googlebot
 User-agent: Bingbot
 User-agent: GPTBot
@@ -61,170 +61,163 @@ Sitemap: ${baseUrl}/sitemap.xml
   return c.text(robotsTxt);
 });
 
-// Sitemap routes with explicit Response and application/xml; charset=utf-8 Content-Type
+// Single Consolidated Sitemap Route for Google Search Console
 app.get('/sitemap.xml', (c) => {
   const url = new URL(c.req.url);
-  const baseUrl = url.origin;
+  const baseUrl = url.origin.includes('cymatichub.xyz') ? 'https://cymatichub.xyz' : url.origin;
+  const today = '2026-11-28';
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Views -->
+  <!-- Core Institutional Views -->
   <url>
     <loc>${baseUrl}/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>${baseUrl}/manifesto</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${baseUrl}/projects</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${baseUrl}/showcase</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${baseUrl}/resonance</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/study</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/creative</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/creatives</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/learning</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/socials</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Static Supplementary Pages -->
+  <!-- Educational & Architecture Documentation -->
   <url>
     <loc>${baseUrl}/for-schools</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>${baseUrl}/for-teams</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>${baseUrl}/how-it-works</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>${baseUrl}/twin-engines</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
 
-  <!-- Template Deep Links (Showcase) -->
-  <url>
-    <loc>${baseUrl}/showcase/template1</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/showcase/template2</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/showcase/template3</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/showcase/template4</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Template Deep Links (Direct Browser) -->
+  <!-- Dynamic Templates (Direct Browser & Showcase) -->
   <url>
     <loc>${baseUrl}/template/template1</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/template/template2</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/template/template3</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/template/template4</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/template/template5</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/template/template6</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/template/template7</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
-  <!-- Operational & Legal Documents -->
+  <!-- Compliance, Stack & Audit -->
   <url>
     <loc>${baseUrl}/legal</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>${baseUrl}/transparency</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>${baseUrl}/stack</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
 </urlset>`;
   return new Response(sitemap, {
@@ -235,78 +228,18 @@ app.get('/sitemap.xml', (c) => {
   });
 });
 
+// Fallback sitemap_index.xml linking directly to sitemap.xml
 app.get('/sitemap_index.xml', (c) => {
   const url = new URL(c.req.url);
-  const baseUrl = url.origin;
+  const baseUrl = url.origin.includes('cymatichub.xyz') ? 'https://cymatichub.xyz' : url.origin;
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>${baseUrl}/sitemap-hub.xml</loc>
+    <loc>${baseUrl}/sitemap.xml</loc>
+    <lastmod>2026-11-28</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-resonance.xml</loc>
-  </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-downloads.xml</loc>
-  </sitemap>
-</sitemapindex>
-<!-- © 2026 ISABIRYE LATIF | CYMATIC EVOLUTION -->`;
+</sitemapindex>`;
   return new Response(sitemapIndex, {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-    },
-  });
-});
-
-app.get('/sitemap-hub.xml', (c) => {
-  const url = new URL(c.req.url);
-  const baseUrl = url.origin;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${baseUrl}/</loc></url>
-  <url><loc>${baseUrl}/hub/dashboard</loc></url>
-  <url><loc>${baseUrl}/hub/download/apk</loc></url>
-  <url><loc>${baseUrl}/manifesto</loc></url>
-</urlset>
-<!-- © 2026 ISABIRYE LATIF | CYMATIC EVOLUTION -->`;
-  return new Response(xml, {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-    },
-  });
-});
-
-app.get('/sitemap-resonance.xml', (c) => {
-  const url = new URL(c.req.url);
-  const baseUrl = url.origin;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${baseUrl}/</loc></url>
-  <url><loc>${baseUrl}/resonance/dashboard</loc></url>
-  <url><loc>${baseUrl}/resonance/download/apk</loc></url>
-  <url><loc>${baseUrl}/manifesto</loc></url>
-</urlset>
-<!-- © 2026 ISABIRYE LATIF | CYMATIC EVOLUTION -->`;
-  return new Response(xml, {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-    },
-  });
-});
-
-app.get('/sitemap-downloads.xml', (c) => {
-  const url = new URL(c.req.url);
-  const baseUrl = url.origin;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${baseUrl}/hub/download/apk</loc></url>
-  <url><loc>${baseUrl}/resonance/download/apk</loc></url>
-</urlset>
-<!-- © 2026 ISABIRYE LATIF | CYMATIC EVOLUTION -->`;
-  return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=86400, s-maxage=86400',
@@ -316,8 +249,8 @@ app.get('/sitemap-downloads.xml', (c) => {
 
 // ads.txt route
 app.get('/ads.txt', (c) => {
-  const adsTxt = 'google.com, pub-6513032451507520, DIRECT, f08c47fec0942fa0';
-  c.header('Content-Type', 'text/plain');
+  const adsTxt = 'google.com, pub-6513032451507520, DIRECT, f08c47fec0942fa0\n';
+  c.header('Content-Type', 'text/plain; charset=UTF-8');
   return c.text(adsTxt);
 });
 

@@ -5,7 +5,6 @@ import { CymaticLayout } from '../components/CymaticLayout';
 import { Monitor, Smartphone, Tablet, ExternalLink, X, LayoutGrid, Filter, Search, Copy, Heart, Share2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import templatesData from '../data/templates.json';
-import { AdSenseBanner } from '../components/AdSenseBanner';
 import { TemplateShareModal } from '../components/TemplateShareModal';
 
 import { useAppContext } from '../hooks/useAppContext';
@@ -561,11 +560,6 @@ export const Showcase: React.FC = () => {
               </motion.div>
             ))}
           </AnimatePresence>
-        </div>
-
-        {/* AdSense Monetization Banner */}
-        <div className="pt-4">
-          <AdSenseBanner label="//_TEMPLATE_SHOWCASE_SPONSOR" />
         </div>
 
       </div>
