@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageSquare, Send, X, Shield, Sparkles, CheckCircle2, Loader2 } from 'lucide-react';
+import { MessageSquare, Send, X, Shield, Sparkles, Loader2 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { doc, setDoc } from 'firebase/firestore';
+import { ActionResultModal } from './ActionResultModal';
 
 export const SovereignInquiryModal: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -14,7 +15,13 @@ export const SovereignInquiryModal: React.FC = () => {
   }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [isResultModalOpen, setIsResultModalOpen] = useState(false);
+  const [submittedInquiryInfo, setSubmittedInquiryInfo] = useState<{
+    id: string;
+    sender: string;
+    email: string;
+    category: string;
+  } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Form states
@@ -136,10 +143,21 @@ This inquiry is also securely saved in the Firestore database nodes under ID: ${
 Best regards,
 Sovereign Integration Gateway`;
 
+      const submittedName = formData.name;
+      const submittedEmail = formData.email;
+      const submittedCategory = formData.category;
+
       const mailtoUrl = `mailto:latifisabirye123@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailtoUrl;
 
-      setSubmitSuccess(true);
+      setSubmittedInquiryInfo({
+        id: inquiryId,
+        sender: submittedName,
+        email: submittedEmail,
+        category: submittedCategory,
+      });
+      setIsOpen(false);
+      setIsResultModalOpen(true);
       setFormData({
         name: '',
         email: '',
@@ -171,7 +189,6 @@ Sovereign Integration Gateway`;
 
   const resetForm = () => {
     setIsOpen(false);
-    setSubmitSuccess(false);
     setErrorMsg(null);
     setTouched({ name: false, email: false, message: false });
     setFieldErrors({ name: '', email: '', message: '' });
@@ -248,30 +265,7 @@ Sovereign Integration Gateway`;
 
               {/* Form Content */}
               <div className="relative">
-                {submitSuccess ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="py-10 text-center space-y-4"
-                  >
-                    <div className="mx-auto w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/30">
-                      <CheckCircle2 className="w-6 h-6 animate-bounce" />
-                    </div>
-                    <div className="space-y-1">
-                      <h4 className="text-emerald-400 text-xs font-bold uppercase tracking-wider">// TELEMETRY_TRANSIT_SUCCESS</h4>
-                      <p className="text-[10px] text-neutral-400 max-w-xs mx-auto">
-                        Your inquiry has been successfully serialized and stored in our sovereign database nodes.
-                      </p>
-                    </div>
-                    <button
-                      onClick={resetForm}
-                      className="px-5 py-2.5 rounded-xl border border-neutral-800 bg-neutral-950 text-[10px] text-white uppercase tracking-wider hover:border-[var(--color-accent)] transition-all"
-                    >
-                      Acknowledge & Close
-                    </button>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4 text-[10px]">
+                <form onSubmit={handleSubmit} className="space-y-4 text-[10px]">
                     {/* Instructions */}
                     <div className="p-3 rounded-lg bg-yellow-500/5 border border-yellow-500/10 text-[9px] text-yellow-400 flex gap-2">
                       <Shield className="w-4 h-4 flex-shrink-0" />
@@ -405,12 +399,36 @@ Sovereign Integration Gateway`;
                       </button>
                     </div>
                   </form>
-                )}
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+
+      {/* Reusable Portal Feedback Modal */}
+      <ActionResultModal
+        isOpen={isResultModalOpen}
+        onClose={() => {
+          setIsResultModalOpen(false);
+          setSubmittedInquiryInfo(null);
+        }}
+        type="success"
+        title="Transmission Dispatched"
+        message="Your institutional inquiry has been cryptographically signed and serialized into the sovereign database nodes."
+        submessage="Our synchronization gateway will route your transmission directly to Latif's workstation."
+        actionText="Acknowledge & Close"
+        details={
+          submittedInquiryInfo
+            ? [
+                { label: 'Transmission Node', value: submittedInquiryInfo.id },
+                { label: 'Sender Identity', value: submittedInquiryInfo.sender },
+                { label: 'Signal Address', value: submittedInquiryInfo.email },
+                { label: 'Inquiry Matrix', value: submittedInquiryInfo.category },
+                { label: 'Transit Security', value: 'Zero-Trust Signed' }
+              ]
+            : []
+        }
+      />
     </>
   );
 };
